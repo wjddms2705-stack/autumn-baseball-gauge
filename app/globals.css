@@ -1,0 +1,228 @@
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  transition: background-color 0.2s ease;
+  position: relative;
+}
+
+/* 메인 화면이 허전해 보이지 않도록, 작은 야구공을 땡땡이 무늬처럼 듬성듬성 반복해 깔아둔다.
+   고정 배경이라 스크롤·팀 색 변경과 무관하게 항상 같은 자리에 남는다. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.1;
+  background-repeat: repeat;
+  background-size: 100px 100px;
+  background-position: 0 0, 50px 50px;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='30' fill='%23ffffff' stroke='%23222222' stroke-width='2'/%3E%3Cpath d='M28 22 C40 38 40 62 28 78' fill='none' stroke='%23C30452' stroke-width='3'/%3E%3Cpath d='M72 22 C60 38 60 62 72 78' fill='none' stroke='%23C30452' stroke-width='3'/%3E%3C/svg%3E");
+}
+
+main {
+  position: relative;
+  z-index: 1;
+}
+
+main {
+  max-width: 480px;
+  margin: 24px auto;
+  padding: 24px 16px;
+  background: #fff;
+  border-radius: 8px;
+}
+
+/* 내 팀 선택 (23번) — 선택한 팀 색으로 body 배경이 바뀐다 */
+.my-team-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.my-team-picker select {
+  padding: 4px 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+
+th,
+td {
+  border: 1px solid #ddd;
+  padding: 0;
+  text-align: center;
+}
+
+th {
+  background: #f5f5f5;
+  padding: 8px;
+}
+
+/* 순위표 각 칸을 눌러서 팀 상세로 이동 (18번) */
+.row-link {
+  display: block;
+  padding: 8px;
+  color: inherit;
+  text-decoration: none;
+}
+
+tr:hover .row-link {
+  background: #f5f5f5;
+}
+
+/* 확률 5등과 6등 사이 구분선 (PRD: KBO 순위가 아니라 확률 정렬 기준) */
+tr.playoff-line td {
+  border-top: 3px solid #222;
+}
+
+.as-of-date {
+  margin-top: 8px;
+  color: #555;
+  font-size: 14px;
+}
+
+.source-footer {
+  margin-top: 24px;
+  padding-top: 12px;
+  border-top: 1px solid #eee;
+  color: #999;
+  font-size: 12px;
+  text-align: center;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: inherit;
+}
+
+.current-probability {
+  margin-top: 12px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.current-probability .delta {
+  font-size: 14px;
+  font-weight: normal;
+  color: #555;
+}
+
+/* 갱신 실패 안내 띠 (16번) */
+.update-banner {
+  margin: -24px -16px 16px;
+  padding: 10px 16px;
+  background: #fff3cd;
+  color: #7a5b00;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* /admin 갱신 이력 목록 */
+.update-log-list {
+  list-style: none;
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.update-log-list li {
+  display: flex;
+  gap: 8px;
+}
+
+.update-log-list .log-date {
+  color: #555;
+  min-width: 48px;
+}
+
+.update-log-list .log-status--success {
+  color: #1a7f37;
+}
+
+.update-log-list .log-status--fail {
+  color: #c00;
+}
+
+/* /admin 직접 입력 화면 */
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.admin-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.admin-form input,
+.admin-form select {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.admin-form button {
+  padding: 10px;
+  border: none;
+  border-radius: 4px;
+  background: #222;
+  color: #fff;
+  cursor: pointer;
+}
+
+.admin-notice {
+  margin-top: 16px;
+  color: #555;
+}
+
+.admin-error {
+  margin-top: 8px;
+  color: #c00;
+}
+
+.admin-record-table {
+  display: block;
+  overflow-x: auto;
+  font-size: 13px;
+}
+
+.admin-record-table th,
+.admin-record-table td {
+  padding: 4px;
+  white-space: nowrap;
+}
+
+.admin-record-table input {
+  width: 48px;
+  padding: 4px !important;
+  text-align: center;
+}

@@ -1,0 +1,15 @@
+.env
+.env*
+node_modules
+
+# Next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Vercel
+.vercel
+
+# Supabase CLI 로컬 캐시
+supabase/.temp
